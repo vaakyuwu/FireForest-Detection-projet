@@ -1,6 +1,6 @@
 streamlit==1.26.0
 torch==2.10.0
-torchvision==0.15.2
+torchvision==0.25.0
 timm==0.9.2
 pillow==10.1.0
 numpy==1.26.0
