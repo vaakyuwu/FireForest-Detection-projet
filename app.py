@@ -11,8 +11,6 @@ from pytorch_grad_cam import EigenCAM
 # -----------------------
 # CONFIG
 # -----------------------
-MODEL_URL = "https://huggingface.co/Vaak/Swin-fireVit-project/resolve/main/model.pth"
-MODEL_PATH = "model.pth"
 
 classes = ["No_Wildfire", "Wildfire"]
 num_classes = len(classes)
@@ -23,17 +21,17 @@ st.set_page_config(page_title="Wildfire Detection Demo", layout="centered")
 # -----------------------
 # DOWNLOAD MODEL
 # -----------------------
-def download_model():
-    if not os.path.exists(MODEL_PATH):
-        with st.spinner("Downloading model (first run only)..."):
-            r = requests.get(MODEL_URL, stream=True)
-            with open(MODEL_PATH, "wb") as f:
-                for chunk in r.iter_content(8192):
-                    f.write(chunk)
-
+from huggingface_hub import hf_hub_download
+MODEL_PATH = hf_hub_download(
+    repo_id="Vaak/Swin-fireVit-project",
+    filename="model.pth",
+    repo_type="model",
+)
 # -----------------------
 # LOAD MODEL
 # -----------------------
+checkpoint = torch.load(MODEL_PATH, map_location=device)
+
 @st.cache_resource
 def load_model():
     model = timm.create_model(
@@ -44,6 +42,7 @@ def load_model():
 
     state_dict = torch.load(MODEL_PATH, map_location=device)
     model.load_state_dict(checkpoint["model_state"])
+
     model.to(device)
     model.eval()
     return model
