@@ -15,9 +15,19 @@ from pytorch_grad_cam import EigenCAM
 classes = ["No_Wildfire", "Wildfire"]
 num_classes = len(classes)
 device = "cpu"
-
 st.set_page_config(page_title="Wildfire Detection Demo", layout="centered")
 
+MODEL_URL = "https://huggingface.co/Vaak/Swin-fireVit-project/resolve/main/model.pth"
+MODEL_PATH = "model.pth"
+
+def download_model():
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner("Downloading model (first run only)..."):
+            r = requests.get(MODEL_URL, stream=True)
+            r.raise_for_status()  # <-- ensures HTTP errors raise exceptions
+            with open(MODEL_PATH, "wb") as f:
+                for chunk in r.iter_content(8192):
+                    f.write(chunk)
 # -----------------------
 # DOWNLOAD MODEL
 # -----------------------
