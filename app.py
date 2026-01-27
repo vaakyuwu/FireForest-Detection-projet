@@ -37,14 +37,21 @@ def load_model():
         num_classes=num_classes
     )
 
-    # Load the state_dict directly
     state_dict = torch.load(MODEL_PATH, map_location=device)
-    model.load_state_dict(state_dict)
+
+    # Fix for DataParallel prefix if needed
+    new_state_dict = {}
+    for k, v in state_dict.items():
+        if k.startswith("module."):
+            new_state_dict[k[7:]] = v  # remove "module." prefix
+        else:
+            new_state_dict[k] = v
+
+    model.load_state_dict(new_state_dict, strict=False)  # strict=False ignores missing/unexpected keys
 
     model.to(device)
     model.eval()
     return model
-
 # -----------------------
 # TRANSFORMS
 # -----------------------
