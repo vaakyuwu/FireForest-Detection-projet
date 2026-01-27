@@ -149,8 +149,14 @@ if file:
     if st.button("Run Heatmap"):
         with st.spinner("Generating heatmap..."):
             overlay, label, prob = generate_custom_heatmap(model, img, val_transform, classes)
-
         st.subheader("Result")
-        st.image(overlay, caption=f"Prediction: {label} | Probability: {prob:.6f}")
+        overlay_img = Image.fromarray((overlay * 255).astype(np.uint8))
+        max_width = 800
+        w_percent = (max_width / float(overlay_img.size[0]))
+        h_size = int((float(overlay_img.size[1]) * float(w_percent)))
+        overlay_img = overlay_img.resize((max_width, h_size), Image.LANCZOS)
+
+        st.image(overlay_img, caption=f"Prediction: {label} | Probability: {prob:.6f}")
+
         st.write("Class:", label)
         st.write("Confidence:", f"{prob:.6f}")
