@@ -7,3 +7,4 @@ numpy==1.26.0
 opencv-python-headless
 requests==2.31.0
 git+https://github.com/jacobgil/pytorch-grad-cam.git
+huggingface-hub
