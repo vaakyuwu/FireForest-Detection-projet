@@ -144,7 +144,7 @@ file = st.file_uploader("Upload image", ["jpg", "png", "jpeg"])
 
 if file:
     img = Image.open(file).convert("RGB")
-    st.image(img, caption="Input Image", use_container_width=True)
+    st.image(img, caption="Input Image", use_column_width=True)
 
     if st.button("Run Heatmap"):
         with st.spinner("Generating heatmap..."):
