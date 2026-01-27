@@ -148,7 +148,7 @@ if file:
 
     if st.button("Run Heatmap Small Grid"):
         with st.spinner("Generating heatmap..."):
-            overlay, label, prob = generate_small_grid_heatmap(model, img, val_transform, classes)
+            overlay, label, prob = generate_custom_heatmap(model, img, val_transform, classes)
 
         st.subheader("Result")
         overlay_img = Image.fromarray((overlay * 255).astype(np.uint8))
