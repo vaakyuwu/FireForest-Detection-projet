@@ -43,7 +43,7 @@ def load_model():
     )
 
     state_dict = torch.load(MODEL_PATH, map_location=device)
-    model.load_state_dict(state_dict)
+    model.load_state_dict(checkpoint["model_state"])
     model.to(device)
     model.eval()
     return model
