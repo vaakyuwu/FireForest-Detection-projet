@@ -6,6 +6,7 @@ from PIL import Image
 import os
 import requests
 from torchvision import transforms
+from pytorch_grad_cam import EigenCAM
 
 # -----------------------
 # CONFIG
