@@ -1,0 +1,9 @@
+streamlit
+torch
+timm
+torchvision
+numpy
+pillow
+requests
+opencv-python-headless
+pytorch-grad-cam
